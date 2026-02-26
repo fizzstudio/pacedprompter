@@ -1,0 +1,129 @@
+:root{
+  --current-base: rgba(180, 220, 255, .38);
+  --current-progress: rgba(120, 185, 235, .22);
+
+  --upnext-base: rgba(255, 255, 255, .60);
+  --upnext-soon-yellow: rgba(255, 245, 190, .70);
+}
+
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(0,0,0,.90); color: white;
+  padding: 10px 14px;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.topbar .hint { opacity: .85; font-size: 14px; }
+button { background: white; border: 0; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+label {
+  display: inline-flex; gap: 8px; align-items: center;
+  padding: 6px 10px; border-radius: 10px;
+  background: rgba(255,255,255,.10);
+}
+input[type="checkbox"] { transform: scale(1.1); }
+
+h1 {
+  font-size: 1.1em;
+  font-weight: normal;
+}
+
+.pane { padding: 18px 14px; max-width: 860px; margin: 0 auto; }
+
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+details > div { margin-top: 10px; }
+
+textarea { width: 100%; min-height: 240px; font-size: 14px; }
+
+.script { font-size: 34px; line-height: 1.35; }
+
+.section {
+  position: relative;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+  scroll-margin-top: 80px; /* prevents sticky bar from covering badge/title */
+}
+
+.box {
+  position: relative;
+  border-radius: 16px;
+  padding: 12px 10px;
+}
+
+.tag { font-size: 14px; color: #666; margin-bottom: 6px; }
+
+/* Current + progress overlay */
+.current .box { background: var(--current-base); }
+.current .box::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: calc(var(--progress, 0) * 100%);
+  background: var(--current-progress);
+  border-radius: 16px 16px 0 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Up next styles */
+.upnextSoon .box { background: var(--upnext-base); }
+.upnextSoon .tag { color: #444; }
+.upnextCountdown .box { background: var(--upnext-soon-yellow); }
+
+/* Ensure content sits above overlay */
+.tag, .content, .badge { position: relative; z-index: 1; }
+
+/* Teleprompter-friendly “simple markdown” styling */
+.content p { margin: 0 0 14px 0; }
+.content p:last-child { margin-bottom: 0; }
+.content ul, .content ol { margin: 0 0 14px 1.2em; padding: 0; }
+.content li { margin: 0 0 10px 0; }
+.content li:last-child { margin-bottom: 0; }
+
+mark {
+  background: rgba(255, 240, 160, .65);
+  padding: 0 .12em;
+  border-radius: .25em;
+}
+.aside {
+  font-size: 0.82em;
+  opacity: 0.75;
+  font-style: italic;
+  white-space: nowrap;
+}
+blockquote {
+  margin: 0 0 14px 0;
+  padding-left: 14px;
+  border-left: 4px solid rgba(0,0,0,.25);
+  opacity: 0.9;
+}
+blockquote p { margin: 0 0 10px 0; }
+blockquote p:last-child { margin-bottom: 0; }
+
+/* Inline timer badges */
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 16px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.70);
+  color: white;
+  letter-spacing: .2px;
+  user-select: none;
+  display: none;
+  z-index: 2;
+}
+.badge.light { background: rgba(0,0,0,.55); }
+.badge.show { display: inline-block; }
+
+@media (max-width: 520px) {
+  .script { font-size: 28px; }
+  .badge { font-size: 14px; }
+}

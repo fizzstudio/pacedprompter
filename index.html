@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paced Prompter</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+
+<body>
+
+  <div class="topbar">
+    <button id="start">Start</button>
+    <button id="pause" disabled>Pause</button>
+    <button id="reset">Reset</button>
+
+    <label style="margin-left:auto;">
+      <input id="follow" type="checkbox" checked />
+      Follow
+    </label>
+
+    <!-- <div class="hint">
+      Current time attaches to the current block. “Next in …” appears on the next block at ≤ 10s.
+    </div> -->
+    <h1>Paced Prompter</h1>
+  </div>
+
+  <div class="pane">
+    <details open>
+      <summary>Script Input</summary>
+      <div>
+        <p>
+          Format: <code>[m:ss-m:ss] Title</code> on its own line, followed by text lines.
+          Supports: <code>**bold**</code>, <code>*italic*</code>, <code>==highlight==</code>, <code>((aside))</code>,
+          lists, <code>&gt; quote</code>,
+          and a hard line break with <code>\\</code> at end of line.
+        </p>
+        <textarea id="input">
+[0:00-0:10] Hook
+One sentence hook that sets the stakes. ==Say this exactly==. ((smile))
+
+[0:20-0:40] Problem
+What is broken, who it hurts, and why now.
+
+- First point
+- Second point
+
+[0:40-1:20] Solution
+What you built and why it is different.\\
+Then this beat lands immediately.
+
+> This is a quoted aside.
+> It stays grouped.
+
+1. First numbered item
+
+2. Second numbered item with **emphasis**
+
+[1:20-2:30] Close
+Ask, credibility, and next step.
+      </textarea>
+        <div style="display:flex; gap:8px; margin:10px 0 18px;">
+          <button id="load">Load script</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="pane script" id="script"></div>
+
+  <script src="./assets/pacedprompter.js"></script>
+
+</body>
+
+</html>
